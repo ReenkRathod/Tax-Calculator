@@ -1,0 +1,137 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Tax Calculator Section -->
+        <div class="calculator-card">
+            <h1>Tax Calculator</h1>
+            
+            <form id="taxForm">
+                <div class="input-group">
+                    <label for="income">Annual Income (Rs.)</label>
+                    <input 
+                        type="number" 
+                        id="income" 
+                        placeholder="Enter your annual income"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="taxYear">Tax Year</label>
+                    <select id="taxYear" required>
+                        <option value="">Select Tax Year</option>
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                        <option value="2033">2033</option>
+                        <option value="2034">2034</option>
+                        <option value="2035">2035</option>
+                        <option value="2036">2036</option>
+                        <option value="2037">2037</option>
+                        <option value="2038">2038</option>
+                        <option value="2039">2039</option>
+                        <option value="2040">2040</option>
+                        <option value="2041">2041</option>
+                        <option value="2042">2042</option>
+                        <option value="2043">2043</option>
+                        <option value="2044">2044</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="deductions">Deductions (Rs.) <span class="optional">(Optional)</span></label>
+                    <input 
+                        type="number" 
+                        id="deductions" 
+                        placeholder="Enter deductions"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                    >
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate Tax</button>
+            </form>
+
+            <!-- Results Section -->
+            <div id="results" class="results hidden">
+                <h2>Tax Calculation Results</h2>
+                <div class="result-item">
+                    <span class="result-label">Tax Rate:</span>
+                    <span class="result-value" id="taxRate">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Taxable Income:</span>
+                    <span class="result-value" id="taxableIncome">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tax Amount:</span>
+                    <span class="result-value highlight" id="taxAmount">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Net Income:</span>
+                    <span class="result-value" id="netIncome">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Effective Tax Rate:</span>
+                    <span class="result-value" id="effectiveRate">-</span>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+        </div>
+
+        <!-- Tax Rate Lookup Section -->
+        <div class="calculator-card">
+            <h1>Tax Rate → Country Lookup</h1>
+            <p class="subtitle">Find countries using a specific tax rate</p>
+
+            <div class="input-group">
+                <label for="customRate">Tax Rate (%)</label>
+                <input 
+                    type="number" 
+                    id="customRate" 
+                    placeholder="Enter tax rate (e.g., 20)"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                >
+            </div>
+
+            <button id="lookupBtn" class="btn-lookup">Find Countries Using This Tax Rate</button>
+
+            <!-- Lookup Results -->
+            <div id="lookupResults" class="lookup-results hidden">
+                <h3>Countries with <span id="displayRate">-</span>% Tax Rate:</h3>
+                <ul id="countriesList"></ul>
+            </div>
+
+            <!-- Lookup Error Message -->
+            <div id="lookupError" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
